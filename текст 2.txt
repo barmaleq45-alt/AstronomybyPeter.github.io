@@ -1,0 +1,276 @@
+!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Космос: вес, возраст и расстояния</title>
+<meta name="claude:search" content="Учебный сайт по астрономии на русском языке. Первый модуль пересчитывает вес и возраст на планетах Солнечной системы, Луне и Плутоне, второй переводит космические расстояния в км, а.е., световые годы и парсеки и считает время полёта на свете, зонде и самолёте. В тёмной космической теме, с мерцающими звёздами и разделами с формулами.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
+<style>
+:root{--bg:#0B0D17;--card:#15192B;--line:#2A3254;--text:#F0F4F8;--muted:#94A3B8;--blue:#38BDF8;--amber:#FBBF24;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#sky i{position:absolute;border-radius:50%;background:#fff;animation:tw var(--d) ease-in-out var(--l) infinite alternate}
+@keyframes tw{from{opacity:.08}to{opacity:var(--o)}}
+@media (prefers-reduced-motion:reduce){#sky i{animation:none;opacity:.4}.fill{transition:none!important}}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:40px 18px 56px}
+h1,h2{font-family:Unbounded,Onest,system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0}
+h1{font-size:clamp(26px,5vw,40px);margin-bottom:12px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 32px}
+.card{background:rgba(21,25,43,.88);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:28px;box-shadow:0 0 28px rgba(56,189,248,.06)}
+.card h2{font-size:clamp(19px,3.4vw,24px);margin-bottom:6px;color:var(--blue)}
+.sub{color:var(--muted);margin:0 0 20px}
+.row{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:160px;flex:1}
+label,.lab{font-size:14px;color:var(--muted)}
+input,select{background:#0B0D17;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#0B0D17;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:22px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:16px;background:rgba(11,13,23,.55)}
+.tile .big{font-family:Unbounded,Onest,sans-serif;font-size:clamp(20px,3.6vw,27px);color:var(--amber);font-weight:500;margin:4px 0;overflow-wrap:anywhere}
+.tile .cap{font-size:14px;color:var(--muted)}
+.bars{display:grid;gap:12px;margin-bottom:20px}
+.bar{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:6px 12px;align-items:center}
+.bar .name{font-size:14px;color:var(--muted)}
+.track{background:#0B0D17;border:1px solid var(--line);border-radius:999px;height:14px;overflow:hidden}
+.fill{height:100%;border-radius:999px;background:var(--blue);width:0;transition:width .5s ease}
+.fill.a{background:var(--amber)}
+.bar .val{grid-column:2;font-size:14px;margin-top:-2px}
+.val b{color:var(--amber);font-weight:600}
+.msg{color:var(--amber);min-height:1.4em;margin:0 0 12px;font-size:14px}
+.note{font-size:13px;color:var(--muted);margin:0 0 16px}
+.tag{display:inline-block;font-size:12px;color:#0B0D17;background:var(--amber);border-radius:6px;padding:1px 7px;margin-left:6px}
+details{border:1px solid var(--line);border-radius:12px;background:rgba(11,13,23,.55)}
+summary{cursor:pointer;padding:12px 16px;color:var(--blue);font-weight:500;list-style:none;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg);transition:transform .2s}
+details[open] summary::before{transform:rotate(45deg)}
+.formulas{padding:4px 16px 16px;font-size:15px}
+.formulas p{margin:10px 0 4px;color:var(--muted);font-size:14px}
+.f{font-family:"STIX Two Text","Cambria Math",Georgia,serif;font-size:18px;font-style:italic;background:#0B0D17;border:1px solid var(--line);border-radius:8px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+.f span{font-style:normal;font-size:15px;color:var(--amber)}
+.consts{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+.consts b{color:var(--text);font-weight:500}
+.units{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.custom{display:none}.custom.on{display:flex}
+footer{color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main>
+<h1>Космос в цифрах</h1>
+<p class="lead">Два калькулятора для урока астрономии: узнай, сколько ты весишь и сколько тебе лет на других планетах, и почувствуй масштаб расстояний во Вселенной.</p>
+
+<!-- Модуль 1 -->
+<section class="card" aria-labelledby="h-planets">
+<h2 id="h-planets">Твой вес и время на других планетах</h2>
+<p class="sub">Введи массу и возраст, затем выбери небесное тело.</p>
+<div class="row">
+<div class="field"><label for="mass">Масса, кг</label><input id="mass" type="number" inputmode="decimal" min="1" max="500" step="0.1" value="50"></div>
+<div class="field"><label for="age">Возраст, земных лет</label><input id="age" type="number" inputmode="decimal" min="0" max="120" step="0.1" value="14"></div>
+</div>
+<div class="chips" id="planetChips" role="group" aria-label="Выбор планеты"></div>
+<p class="msg" id="pmsg" role="status"></p>
+<div id="pout">
+<div class="tiles">
+<div class="tile"><div class="lab">Твой вес</div><div class="big" id="wBig"></div><div class="cap" id="wCap"></div></div>
+<div class="tile"><div class="lab">Высота прыжка</div><div class="big" id="jBig"></div><div class="cap" id="jCap"></div></div>
+<div class="tile"><div class="lab">Твой возраст</div><div class="big" id="aBig"></div><div class="cap" id="aCap"></div></div>
+</div>
+<div class="bars" id="wBars"></div>
+</div>
+<details><summary>Как это рассчитано?</summary><div class="formulas" id="pFormulas"></div></details>
+</section>
+
+<!-- Модуль 2 -->
+<section class="card" aria-labelledby="h-dist">
+<h2 id="h-dist">Масштабы Вселенной и галактик</h2>
+<p class="sub">Выбери объект или введи своё расстояние.</p>
+<div class="chips" id="distChips" role="group" aria-label="Выбор космического объекта"></div>
+<div class="row custom" id="custom">
+<div class="field"><label for="cval">Расстояние</label><input id="cval" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
+<div class="field"><label for="cunit">Единица</label><select id="cunit"><option value="km">километры</option><option value="au">а.е.</option><option value="ly" selected>световые годы</option><option value="pc">парсеки</option></select></div>
+</div>
+<p class="msg" id="dmsg" role="status"></p>
+<p class="note" id="dnote"></p>
+<div class="tiles units" id="units"></div>
+<div class="lab" style="margin-bottom:10px">Сколько лететь</div>
+<div class="bars" id="tBars"></div>
+<p class="note">Длина полосок логарифмическая: каждое деление — время в 10 раз больше. Иначе полоска светового луча была бы невидимой.</p>
+<details><summary>Как это рассчитано?</summary><div class="formulas" id="dFormulas"></div></details>
+</section>
+<footer>Данные: NASA Planetary Fact Sheet, IAU. Значения округлены.</footer>
+</main>
+
+<script>
+const G=6.674e-11,C=299792.458,AU=149597870.7,LY=9.4607304725808e12,PC=3.0856775814913673e13,GE=9.81,YR=31557600;
+const $=id=>document.getElementById(id);
+const f=(x,d=1)=>x.toLocaleString('ru-RU',{maximumFractionDigits:d});
+function num(x){
+  if(x===0)return '0';
+  const a=Math.abs(x);
+  if(a>=1e9||a<1e-3){const e=Math.floor(Math.log10(a));return f(x/Math.pow(10,e),2)+' × 10<sup>'+e+'</sup>';}
+  if(a>=1e6)return f(x,0);
+  return x.toLocaleString('ru-RU',{maximumSignificantDigits:5});
+}
+function dur(s){
+  if(s<60)return f(s,1)+' с';
+  if(s<3600)return f(s/60,1)+' мин';
+  if(s<86400)return f(s/3600,1)+' ч';
+  if(s<YR)return f(s/86400,1)+' суток';
+  const y=s/YR;
+  if(y<1e3)return f(y,y<10?1:0)+' лет';
+  if(y<1e6)return f(y/1e3,1)+' тыс. лет';
+  if(y<1e9)return f(y/1e6,1)+' млн лет';
+  if(y<1e12)return f(y/1e9,1)+' млрд лет';
+  return f(y/1e12,1)+' трлн лет';
+}
+
+/* ---------- Модуль 1 ---------- */
+const P=[
+ {n:'Меркурий',on:'Меркурии',g:3.70,T:0.2408,M:3.301e23,R:2439.7,c:'#9CA3AF'},
+ {n:'Венера',on:'Венере',g:8.87,T:0.6152,M:4.867e24,R:6051.8,c:'#FCD34D'},
+ {n:'Земля',on:'Земле',g:9.81,T:1,M:5.972e24,R:6371,c:'#38BDF8'},
+ {n:'Луна',on:'Луне',g:1.62,T:1,M:7.342e22,R:1737.4,c:'#CBD5E1',note:'Луна обходит Солнце вместе с Землёй, поэтому её год равен земному.'},
+ {n:'Марс',on:'Марсе',g:3.71,T:1.8808,M:6.417e23,R:3389.5,c:'#F87171'},
+ {n:'Юпитер',on:'Юпитере',g:24.79,T:11.862,M:1.898e27,R:69911,c:'#FDBA74'},
+ {n:'Сатурн',on:'Сатурне',g:10.44,T:29.457,M:5.683e26,R:58232,c:'#FDE68A'},
+ {n:'Уран',on:'Уране',g:8.87,T:84.011,M:8.681e25,R:25362,c:'#67E8F9'},
+ {n:'Нептун',on:'Нептуне',g:11.15,T:164.79,M:1.024e26,R:24622,c:'#818CF8'},
+ {n:'Плутон',on:'Плутоне',g:0.62,T:247.92,M:1.303e22,R:1188.3,c:'#D8B4A0'}
+];
+const OBJ=[[0.2,'стакан воды'],[0.5,'буханка хлеба'],[1.5,'бутылка воды 1,5 л'],[4,'кошка'],[7,'шар для боулинга'],[10,'рюкзак с учебниками'],[20,'большой чемодан'],[30,'лабрадор'],[50,'мешок цемента'],[70,'взрослый человек'],[120,'взрослый лев'],[200,'пианино']];
+let ps=4;
+const pc=$('planetChips');
+P.forEach((p,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='chip';
+  b.innerHTML='<span class="dot" style="background:'+p.c+'"></span>'+p.n;
+  b.onclick=()=>{ps=i;calcP();};pc.appendChild(b);
+});
+function times(x){
+  const r=Math.round(x*10)/10;
+  if(!Number.isInteger(r))return f(r)+' раза';
+  const a=r%10,b=r%100;
+  return r+' '+((a>=2&&a<=4&&!(b>=12&&b<=14))?'раза':'раз');
+}
+function barRow(name,val,max,txt,amber){
+  return '<div class="bar"><div class="name">'+name+'</div><div class="track"><div class="fill'+(amber?' a':'')+'" data-w="'+Math.max(1.5,val/max*100)+'"></div></div><div class="val">'+txt+'</div></div>';
+}
+function grow(root){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>root.querySelectorAll('.fill').forEach(e=>e.style.width=e.dataset.w+'%')));
+}
+function calcP(){
+  [...pc.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===ps));
+  const m=parseFloat($('mass').value),a=parseFloat($('age').value),p=P[ps];
+  const bad=!(m>=1&&m<=500)||!(a>=0&&a<=120);
+  $('pmsg').textContent=bad?'Введи массу от 1 до 500 кг и возраст от 0 до 120 лет.':'';
+  $('pout').style.display=bad?'none':'';
+  if(bad){$('pFormulas').innerHTML='';return;}
+  const W=m*p.g,WE=m*GE,eq=W/GE,k=GE/p.g,ap=a/p.T;
+  const ob=OBJ.reduce((x,y)=>Math.abs(Math.log(y[0]/eq))<Math.abs(Math.log(x[0]/eq))?y:x);
+  $('wBig').textContent=f(W,1)+' Н';
+  $('wCap').textContent=p===P[2]?'Это твой обычный вес: '+f(eq,1)+' кг-силы.':'На '+p.on+' ты давишь на опору как '+ob[1]+' на Земле (≈ '+f(eq,1)+' кг).';
+  $('jBig').textContent=Math.abs(k-1)<0.02?'×1':'×'+f(k>1?k:1/k,1);
+  $('jCap').textContent=Math.abs(k-1)<0.02?'Как на Земле.':(k>1?'Прыжок выше, чем на Земле: в '+times(k)+'.':'Прыжок ниже, чем на Земле: в '+times(1/k)+'.');
+  const yl=p.T<1.5?f(p.T*365.25,0)+' земных суток':f(p.T,2)+' земных лет';
+  $('aBig').textContent=f(ap,ap<10?2:1);
+  $('aCap').textContent='лет на '+p.on+'. Один год здесь — '+yl+'.'+(p.note?' '+p.note:'');
+  const J=P[5],mx=Math.max(WE,W,m*J.g);
+  $('wBars').innerHTML=
+    barRow('Земля',WE,mx,'<b>'+f(WE,0)+' Н</b>')+
+    (ps!==2&&ps!==5?barRow(p.n,W,mx,'<b>'+f(W,0)+' Н</b> — '+f(W/WE*100,0)+'% от земного',true):'')+
+    barRow('Юпитер (максимум)',m*J.g,mx,'<b>'+f(m*J.g,0)+' Н</b> — '+f(J.g/GE*100,0)+'% от земного');
+  grow($('wBars'));
+  const gt=G*p.M/Math.pow(p.R*1000,2);
+  $('pFormulas').innerHTML=
+   '<p>Вес — сила, с которой тело давит на опору:</p><div class="f">P = m · g</div>'+
+   '<div class="f"><span>P = '+f(m,1)+' кг · '+f(p.g,2)+' м/с² = '+f(W,1)+' Н</span></div>'+
+   '<p>Ускорение свободного падения на поверхности небесного тела (M — масса, R — радиус):</p><div class="f">g = G · M / R²</div>'+
+   '<div class="f"><span>g = '+num(G)+' · '+num(p.M)+' / ('+f(p.R*1000,0)+' м)² ≈ '+f(gt,2)+' м/с²</span></div>'+
+   '<p>В расчёте взято справочное значение '+f(p.g,2)+' м/с². Оно учитывает вращение и сплюснутость; для газовых планет это значение на уровне давления 1 бар.</p>'+
+   '<p>Во сколько раз изменится прыжок (начальная скорость та же, высота обратно пропорциональна g):</p><div class="f">h<sub>пл</sub> = h<sub>Земли</sub> · g<sub>Земли</sub> / g<sub>пл</sub></div>'+
+   '<div class="f"><span>k = '+f(GE,2)+' / '+f(p.g,2)+' = '+f(k,2)+'</span></div>'+
+   '<p>Возраст: планета делает один оборот вокруг Солнца за сидерический период P<sub>орб</sub> (в земных годах):</p><div class="f">Возраст<sub>пл</sub> = Возраст<sub>Земли</sub> / P<sub>орб</sub></div>'+
+   '<div class="f"><span>'+f(a,1)+' / '+f(p.T,4)+' = '+f(ap,2)+'</span></div>'+
+   '<ul class="consts"><li><b>G</b> = 6,674 · 10<sup>−11</sup> м³ / (кг · с²) — гравитационная постоянная</li><li><b>g<sub>Земли</sub></b> = 9,81 м/с²</li><li><b>1 земной год</b> = 365,25 суток</li></ul>';
+}
+$('mass').oninput=$('age').oninput=calcP;
+
+/* ---------- Модуль 2 ---------- */
+const D=[
+ {n:'Луна',km:384400,d:'Среднее расстояние от Земли.'},
+ {n:'Солнце',km:AU,d:'Среднее расстояние от Земли: 1 а.е.'},
+ {n:'Нептун',km:30.07*AU,d:'Среднее расстояние от Солнца: около 30 а.е.'},
+ {n:'Проксима Центавра',km:4.2465*LY,d:'Ближайшая к Солнцу звезда.'},
+ {n:'Центр Млечного Пути',km:26670*LY,d:'Сверхмассивная чёрная дыра Стрелец A*.'},
+ {n:'Галактика Андромеды',km:2.537e6*LY,d:'Ближайшая к нам большая галактика.'},
+ {n:'Своё расстояние',km:null,d:'Введи любое значение и выбери единицу.'}
+];
+const V=[
+ {n:'Фотон (свет)',v:C,t:'299 792 км/с'},
+ {n:'Паркер',v:192,t:'192 км/с — рекорд скорости аппарата, достигается у Солнца'},
+ {n:'Вояджер-1',v:17,t:'около 17 км/с — самый далёкий аппарат'},
+ {n:'Самолёт',v:900/3600,t:'900 км/ч'}
+];
+let ds=3;
+const dc=$('distChips');
+D.forEach((o,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o.n;
+  b.onclick=()=>{ds=i;calcD();};dc.appendChild(b);
+});
+function calcD(){
+  [...dc.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===ds));
+  const o=D[ds],isC=o.km===null;
+  $('custom').classList.toggle('on',isC);
+  let S=o.km;
+  if(isC){
+    const v=parseFloat($('cval').value);
+    S=v*({km:1,au:AU,ly:LY,pc:PC}[$('cunit').value]);
+    if(!(v>0)){$('dmsg').textContent='Введи расстояние больше нуля.';$('units').innerHTML='';$('tBars').innerHTML='';$('dFormulas').innerHTML='';$('dnote').textContent='';return;}
+  }
+  $('dmsg').textContent='';
+  $('dnote').textContent=o.d;
+  const U=[['километры',S,'км'],['астрономические единицы',S/AU,'а.е.'],['световые годы',S/LY,'св. лет'],['парсеки',S/PC,'пк']];
+  $('units').innerHTML=U.map(u=>'<div class="tile"><div class="lab">'+u[0]+'</div><div class="big">'+num(u[1])+'</div><div class="cap">'+u[2]+'</div></div>').join('');
+  const T=V.map(x=>({x,s:S/x.v}));
+  const lmax=Math.log10(Math.max(...T.map(t=>t.s),1));
+  $('tBars').innerHTML=T.map((t,i)=>{
+    const y=t.s/YR,w=(Math.log10(Math.max(t.s,1e-3))+3)/(lmax+3)*100;
+    const old=y>13.8e9?'<span class="tag">дольше возраста Вселенной</span>':'';
+    return '<div class="bar"><div class="name">'+t.x.n+'</div><div class="track"><div class="fill'+(i===0?' a':'')+'" data-w="'+Math.max(1.5,w)+'"></div></div><div class="val"><b>'+dur(t.s)+'</b>'+old+'<br><span style="color:var(--muted);font-size:13px">скорость: '+t.x.t+'</span></div></div>';
+  }).join('');
+  grow($('tBars'));
+  $('dFormulas').innerHTML=
+   '<p>Единицы расстояния через километры:</p>'+
+   '<div class="f">1 св. год = c · 1 год</div><div class="f"><span>= 299 792,458 км/с · 31 557 600 с ≈ 9,4607 · 10<sup>12</sup> км</span></div>'+
+   '<div class="f">1 пк = 1 а.е. / tg(1″)</div><div class="f"><span>≈ 206 265 а.е. ≈ 3,0857 · 10<sup>13</sup> км ≈ 3,2616 св. лет</span></div>'+
+   '<p>Время полёта — расстояние, делённое на скорость:</p><div class="f">t = S / v</div>'+
+   '<div class="f"><span>S = '+num(S)+' км; фотон: t = '+num(S)+' / 299 792 = '+dur(S/C)+'</span></div>'+
+   '<ul class="consts"><li><b>c</b> = 299 792,458 км/с — скорость света (в задачах ≈ 300 000 км/с)</li><li><b>1 а.е.</b> = 149 597 870,7 км — среднее расстояние Земля — Солнце</li><li><b>1 св. год</b> = 9,4607 · 10<sup>12</sup> км</li><li><b>1 пк</b> = 3,0857 · 10<sup>13</sup> км</li><li><b>Паркер</b> ≈ 192 км/с, <b>Вояджер-1</b> ≈ 17 км/с, <b>самолёт</b> = 900 км/ч = 0,25 км/с</li><li>Для сравнения: возраст Вселенной ≈ 13,8 млрд лет</li></ul>';
+}
+$('cval').oninput=$('cunit').onchange=calcD;
+
+/* ---------- Звёздное небо ---------- */
+(function(){
+  const s=$('sky'),fr=document.createDocumentFragment();
+  for(let i=0;i<130;i++){
+    const e=document.createElement('i'),z=Math.random()*1.8+.7;
+    e.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;--d:'+(2+Math.random()*4)+'s;--l:-'+Math.random()*6+'s;--o:'+(.35+Math.random()*.65);
+    if(i%9===0)e.style.background='#FBBF24';
+    fr.appendChild(e);
+  }
+  s.appendChild(fr);
+})();
+calcP();calcD();
+</script>
+</body>
+</html>
